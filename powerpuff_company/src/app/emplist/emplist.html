@@ -1,0 +1,29 @@
+<h2>Employee List</h2>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Employee #</th>
+    <th>Name</th>
+    <th>Gender</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Salary</th>
+  </tr>
+
+  @for (emp of employees; track emp.empNo) {
+    <tr>
+      <td>{{ emp.empNo }}</td>
+      <td>{{ emp.fullname }}</td>
+      <td>{{ emp.gender }}</td>
+      <td>{{ emp.email }}</td>
+      <td>
+        @if (emp.status === 'Regular') {
+          <span style="color: green;">Regular</span>
+        } @else {
+          <span style="color: orange;">Contractual</span>
+        }
+      </td>
+      <td>{{ emp.salary }}</td>
+    </tr>
+  }
+</table>
